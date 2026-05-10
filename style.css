@@ -1,0 +1,145 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+
+    background-image: url('fonfo nubes.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.container {
+    text-align: center;
+}
+
+.contenedor-carta {
+    position: relative;
+    width: 350px;
+    height: 250px;
+    margin-top: 40px;
+}
+
+/* ================= SOBRE ================= */
+/*Odie hacer que cuadre esta cosa, pero quedara bonito*/
+
+/* Parte principal del sobre */
+.carta {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #f27b9b;
+    clip-path: polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0 100%);
+    z-index: 3;
+}
+
+/* Parte inferior */
+.carta::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #e64a73;
+    clip-path: polygon(0 100%, 50% 50%, 100% 100%);
+}
+
+/* Tapa superior */
+.superior {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 125px;
+    background: #ff8fab;
+
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 5;
+}
+
+/* ================= CARTA ================= */
+/*Recordar que nunca debo dejar de comentar y por confiado cometo una burrada*/
+.mensaje {
+    position: absolute;
+    width: 300px;
+    height: 200px;
+
+    background: #fff9c4;
+
+    left: 50%;
+    bottom: 10px;
+
+    transform: translateX(-50%);
+    transition: all 0.8s ease;
+
+    z-index: 1;
+
+    padding: 15px;
+    box-sizing: border-box;
+
+    border-radius: 10px;
+    border: 2px dashed #ff8fab;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Carta sube */
+.subir-mensaje {
+    transform: translateX(-50%) translateY(-180px);
+    z-index: 4;
+}
+
+/* Tapa se abre */
+.abrir-superior {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+/* ================= CORAZÓN ================= */
+/*Se supone que esto debe quedar bonito pero no encajaaaaaaaaa*/
+
+.heart-icon {
+    font-size: 40px;
+    color: #ff4d6d;
+    animation: latido 1s infinite;
+}
+
+@keyframes latido {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* ================= BOTONES ================= */
+
+.botones {
+    margin-top: 40px;
+}
+
+.boton {
+    padding: 12px 24px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 0 10px;
+    transition: 0.3s;
+}
+
+.boton:hover {
+    transform: scale(1.05);
+}
